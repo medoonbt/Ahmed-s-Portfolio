@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ahmed Hisham Bakheet | Cybersecurity Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #05070c;
+      --bg-alt: #0b0f18;
+      --card: #101522;
+      --border: #1f2937;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --accent-strong: #60a5fa;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #020617 0, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 7, 12, 0.95),
+        rgba(5, 7, 12, 0.7),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #60a5fa, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.7);
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-title span:first-child {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-title span:last-child {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent-strong));
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.35rem 0.8rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+      gap: 2rem;
+      margin-top: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), transparent);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 3vw + 1rem, 3.1rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, var(--accent), var(--accent-strong));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 34rem;
+      line-height: 1.6;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: white;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.7);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .profile-card {
+      background: radial-gradient(circle at top left, #111827, var(--card));
+      border-radius: 1.1rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 1.2rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(15, 23, 42, 0.9);
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.18), transparent);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .profile-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+    }
+
+    .profile-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .profile-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-role {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .profile-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .profile-value {
+      color: var(--text);
+    }
+
+    .section {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), transparent);
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .skill-card {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.7)
+      );
+      padding: 0.7rem 0.8rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .skill-name {
+      font-weight: 500;
+    }
+
+    .skill-bar {
+      margin-top: 0.2rem;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(31, 41, 55, 0.9);
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent), var(--accent-strong));
+      width: 0;
+      transition: width 0.6s ease-out;
+    }
+
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .exp-item {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.7)
+      );
+      padding: 0.9rem 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out,
+        border-color 0.15s ease-out;
+    }
+
+    .exp-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.4);
+      border-color: rgba(59, 130, 246, 0.7);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-role {
+      font-weight: 500;
+    }
+
+    .exp-place {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .exp-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      padding-left: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out;
+    }
+
+    .exp-item.open .exp-bullets {
+      max-height: 200px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .edu-item {
+      border-radius: 0.9rem;
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      padding: 0.7rem 0.8rem;
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .edu-title {
+      font-weight: 500;
+    }
+
+    .edu-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .lang-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lang-pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .lang-pill:hover::after {
+      opacity: 1;
+    }
+
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .interest-tag {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+    }
+
+    .contact-card {
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, #111827, var(--card));
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 0 22px rgba(15, 23, 42, 0.9);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      padding-top: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      border-bottom-style: solid;
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-circle">AH</div>
+        <div class="nav-title">
+          <span>Portfolio</span>
+          <span>Ahmed Hisham Bakheet</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about" class="active">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-pill">Computer Science • Cybersecurity</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div>
+        <div class="hero-kicker">Computer Science • Cybersecurity</div>
+        <h1 class="hero-title">
+          Ahmed Hisham <span>Bakheet</span>
+        </h1>
+        <p class="hero-subtitle">
+          First-year Computer Science student at the University of Bradford with strong communication skills and a passion for customer service and technology. I enjoy understanding how systems work, how they can be exploited, and how to secure them—combining technical curiosity with real-world customer-facing experience.
+        </p>
+        <div class="hero-tags">
+          <div class="tag">Cybersecurity Pathway</div>
+          <div class="tag">Customer Service</div>
+          <div class="tag">Fast Learner</div>
+          <div class="tag">Team Player</div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.querySelector('#skills').scrollIntoView({behavior:'smooth'})">
+            View Skills
+          </button>
+          <button class="btn-ghost" onclick="document.querySelector('#experience').scrollIntoView({behavior:'smooth'})">
+            Experience Timeline →
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile-card">
+          <div class="profile-inner">
+            <div class="profile-header">
+              <div class="profile-title">Profile Snapshot</div>
+              <div class="status-pill">Actively gaining experience</div>
+            </div>
+            <div class="profile-name">Ahmed Hisham Bakheet</div>
+            <div class="profile-role">Computer Science for Cybersecurity • University of Bradford</div>
+            <div class="profile-grid">
+              <div>
+                <div class="profile-label">Location</div>
+                <div class="profile-value">Bradford, BD7 1BS, UK</div>
+              </div>
+              <div>
+                <div class="profile-label">Email</div>
+                <div class="profile-value">hishamhammad344@gmail.com</div>
+              </div>
+              <div>
+                <div class="profile-label">Phone</div>
+                <div class="profile-value">07518 581178</div>
+              </div>
+              <div>
+                <div class="profile-label">Focus</div>
+                <div class="profile-value">Cybersecurity • Secure Systems</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-header">
+        <div class="section-title">Skills</div>
+        <div class="section-subtitle">
+          A mix of technical awareness and strong people skills.
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="skill-grid">
+          <div class="skill-card">
+            <div class="skill-name">Excellent Customer Service</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="92"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Communication & Interpersonal Skills</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="90"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Teamwork & Collaboration</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="88"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Problem Solving</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="85"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Microsoft Office (Word, Excel, PowerPoint)</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="87"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Basic Graphic Design</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="60"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Reliability & Punctuality</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="95"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Fast Learner & Adaptable</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="90"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Works Well Under Pressure</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="88"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-name">Leadership & Initiative</div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" data-fill="80"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0.7rem;">
+            My experience in retail, tutoring, and volunteering has built a strong foundation in communication, customer service, and teamwork—skills that are essential in both technical and non-technical environments.
+          </p>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            As I progress through Computer Science for Cybersecurity, I’m combining these strengths with growing technical knowledge to become someone who can understand users, solve problems, and contribute to secure, reliable systems.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-header">
+        <div class="section-title">Experience</div>
+        <div class="section-subtitle">
+          Retail and volunteering roles that shaped my professionalism.
+        </div>
+      </div>
+
+      <div class="experience-list">
+        <div class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Sales Assistant</div>
+              <div class="exp-place">Primark</div>
+            </div>
+            <div class="exp-meta">March 18, 2026 – Present</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Helped customers locate items and decide what to buy.</li>
+            <li>Provided friendly and supportive service to ensure a satisfying shopping experience.</li>
+            <li>Explained product features and differences to help customers choose suitable items.</li>
+            <li>Supported customers looking for clothes and provided accurate pricing details.</li>
+            <li>Maintained an organised, tidy, and welcoming shop floor.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Sales Assistant</div>
+              <div class="exp-place">Turner (Clothing Shop, Saudi Arabia)</div>
+            </div>
+            <div class="exp-meta">June 2024 – September 2025</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Assisted customers in finding products and making purchasing decisions.</li>
+            <li>Provided friendly and helpful service to ensure a positive shopping experience.</li>
+            <li>Explained product features and differences to help customers choose suitable items.</li>
+            <li>Maintained store organisation and supported the team with pricing information.</li>
+            <li>Arranged merchandise and kept the shop floor welcoming.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Sales Assistant (Volunteer)</div>
+              <div class="exp-place">British Heart Foundation</div>
+            </div>
+            <div class="exp-meta">December 2025 – January 2026</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Assisted customers while maintaining high standards of customer service.</li>
+            <li>Updated product displays and maintained the shop floor.</li>
+            <li>Managed donations and sorted items ready for display.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">English Tutoring</div>
+              <div class="exp-place">Private Tutoring</div>
+            </div>
+            <div class="exp-meta">Dates not specified</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Taught basic English skills such as reading and writing to learners.</li>
+            <li>Encouraged participation and built confidence through patience and support.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-header">
+        <div class="section-title">Education</div>
+        <div class="section-subtitle">
+          A journey from school to AI to cybersecurity-focused Computer Science.
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="edu-list">
+          <div class="edu-item">
+            <div class="edu-title">Computer Science for Cybersecurity</div>
+            <div class="edu-meta">University of Bradford • 2025 – Present</div>
+            <p style="font-size:0.8rem; color:var(--muted); margin-top:0.3rem;">
+              Building a foundation in computer science with a focus on cybersecurity, secure systems, and digital technologies.
+            </p>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-title">Artificial Intelligence Engineering</div>
+            <div class="edu-meta">Cyprus International University • 2024 – 2025</div>
+            <p style="font-size:0.8rem; color:var(--muted); margin-top:0.3rem;">
+              Gained exposure to AI concepts and engineering principles before transitioning fully into Computer Science for Cybersecurity.
+            </p>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-title">International Philippine School in Jeddah</div>
+            <div class="edu-meta">Elementary to High School • 2012 – 2024</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header" style="margin-top:0; padding-top:0; border-top:none;">
+            <div class="section-title">Languages & Interests</div>
+          </div>
+
+          <div class="lang-grid" style="margin-bottom:1rem;">
+            <div class="lang-pill">Arabic</div>
+            <div class="lang-pill">English</div>
+            <div class="lang-pill">Filipino</div>
+            <div class="lang-pill">Darija</div>
+          </div>
+
+          <div class="interest-tags">
+            <div class="interest-tag">Cybersecurity & Secure Systems</div>
+            <div class="interest-tag">Customer Service</div>
+            <div class="interest-tag">Problem Solving</div>
+            <div class="interest-tag">Retail & Team Environments</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-header">
+        <div class="section-title">Contact</div>
+        <div class="section-subtitle">
+          Open to roles, opportunities, and conversations.
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <p><strong>Email:</strong> hishamhammad344@gmail.com</p>
+        <p><strong>Phone:</strong> 07518 581178</p>
+        <p><strong>Location:</strong> BD7 1BS, Bradford, United Kingdom</p>
+        <p style="font-size:0.85rem; color:var(--muted); margin-top:0.6rem;">
+          I'm interested in roles and opportunities related to technology, IT, cybersecurity, and customer-focused environments where I can grow my skills and contribute to a team.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Ahmed Hisham Bakheet</div>
+    <div class="footer-links">
+      <a href="#about">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    // Section reveal on scroll
+    const sections = document.querySelectorAll(".section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+
+    // Animate skill bars when skills section visible
+    let barsAnimated = false;
+    const skillsSection = document.getElementById("skills");
+    const barObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !barsAnimated) {
+            document.querySelectorAll(".skill-bar-fill").forEach((bar) => {
+              const fill = bar.getAttribute("data-fill");
+              bar.style.width = fill + "%";
+            });
+            barsAnimated = true;
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    barObserver.observe(skillsSection);
+
+    // Experience accordion
+    document.querySelectorAll(".exp-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        item.classList.toggle("open");
+      });
+    });
+
+    // Nav active link on scroll
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sectionsMap = {};
+    navLinks.forEach((link) => {
+      const id = link.getAttribute("href").slice(1);
+      sectionsMap[id] = document.getElementById(id);
+    });
+
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 120;
+      let currentId = "about";
+      for (const id in sectionsMap) {
+        const sec = sectionsMap[id];
+        if (sec && sec.offsetTop <= scrollPos) {
+          currentId = id;
+        }
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + currentId
+        );
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
